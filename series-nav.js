@@ -117,8 +117,8 @@
       title:    "EMC Testing",
       url:      "spacecraft_iat_article12.html",
       published: false,
-      topics:   ["EMC", "MIL-STD-461", "Conducted Emissions", "Radiated Emissions", "Bonding", "Grounding", "Interference"],
-      audience: "I&T engineers, EMC specialists, and systems engineers responsible for ensuring electromagnetic compatibility across the integrated spacecraft."
+           topics:   ["EMC", "MIL-STD-461", "Conducted Emissions", "Radiated Emissions", "Susceptibility", "Bonding", "Grounding", "Shielding", "Interference"],
+      audience: "Spacecraft engineers and I&T practitioners who need to understand the EMC test discipline without specializing in it."
     },
      { id: "12", seriesNum: "12",
       title:    "Instrument Integration and Calibration",
