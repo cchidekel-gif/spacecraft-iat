@@ -285,6 +285,97 @@
   <h2 class="sh" id="s5">5. Conducted Emissions and Susceptibility</h2>
   <p>Conducted emissions are the noise a unit sends back onto its own power and signal lines, where every other unit sharing those lines can see it. Conducted susceptibility is the reverse: how much noise on those lines the unit can tolerate before its performance degrades. Both are measured first at the unit level, using the standardized setups in the governing standard. The unit is powered through a <span class="kt">Line Impedance Stabilization Network (LISN)</span>, which presents a defined, repeatable source impedance so that a measurement made in one laboratory can be compared with another's. Emissions are read at the LISN. Susceptibility is tested by injecting ripple, transients, or RF current onto the power and signal lines, usually the cable bundles as well, while watching for any degradation.</p>
 
+  <figure class="emc-fig" style="margin:2rem 0;">
+    <svg width="100%" viewBox="0 0 680 440" role="img" aria-labelledby="emcfTitle emcfDesc" style="max-width:680px;display:block;margin:0 auto;">
+      <title id="emcfTitle">Generic conducted emissions test setup</title>
+      <desc id="emcfDesc">An operations room outside a shielded room holds the power source, EMI receiver, and operations EGSE. Power, a measurement coax, and control cables pass through a filtered wall panel to a LISN and a unit under test on a bonded ground plane inside the shielded room.</desc>
+      <defs>
+        <style>
+          .emcf-t  { font-family:'Source Serif 4',Georgia,serif; font-size:14px; font-weight:600; fill:var(--ink,#1a1f2b); }
+          .emcf-s  { font-family:'Source Serif 4',Georgia,serif; font-size:12px; fill:var(--steel,#3d5a6c); }
+          .emcf-ln { stroke:var(--ink,#1a1f2b); stroke-width:1.5; fill:none; }
+          .emcf-bx { fill:var(--paper,#ffffff); stroke:var(--ink,#1a1f2b); stroke-width:0.75; }
+        </style>
+        <marker id="emcfArrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--ink,#1a1f2b)" stroke-width="1.2"/>
+        </marker>
+      </defs>
+
+      <rect x="40" y="40" width="220" height="320" rx="12" fill="none" stroke="var(--ink,#1a1f2b)" stroke-opacity="0.5" stroke-width="0.75" stroke-dasharray="5 4"/>
+      <text class="emcf-t" x="56" y="64">Operations room</text>
+      <text class="emcf-s" x="56" y="82">Outside the shield</text>
+
+      <rect x="300" y="40" width="360" height="320" rx="12" fill="var(--steel,#3d5a6c)" fill-opacity="0.10" stroke="var(--steel,#3d5a6c)" stroke-width="0.75"/>
+      <text class="emcf-t" x="316" y="64">Shielded room</text>
+      <text class="emcf-s" x="316" y="82">Faraday cage, RF-tight</text>
+
+      <rect x="260" y="40" width="40" height="320" fill="var(--ink,#1a1f2b)" fill-opacity="0.12" stroke="var(--ink,#1a1f2b)" stroke-width="0.75"/>
+      <text class="emcf-s" x="280" y="28" text-anchor="middle">Filtered wall panel</text>
+
+      <rect x="320" y="96" width="330" height="154" rx="8" fill="none" stroke="var(--ink,#1a1f2b)" stroke-opacity="0.5" stroke-width="0.75" stroke-dasharray="4 3"/>
+      <text class="emcf-s" x="336" y="240">Bonded ground plane</text>
+
+      <rect class="emcf-bx" x="60" y="100" width="180" height="50" rx="8"/>
+      <text class="emcf-t" x="150" y="118" text-anchor="middle" dominant-baseline="central">Power source</text>
+      <text class="emcf-s" x="150" y="135" text-anchor="middle" dominant-baseline="central">Supply or simulator</text>
+
+      <rect class="emcf-bx" x="60" y="180" width="180" height="50" rx="8"/>
+      <text class="emcf-t" x="150" y="198" text-anchor="middle" dominant-baseline="central">EMI receiver</text>
+      <text class="emcf-s" x="150" y="215" text-anchor="middle" dominant-baseline="central">Measures LISN port</text>
+
+      <rect class="emcf-bx" x="60" y="290" width="180" height="50" rx="8"/>
+      <text class="emcf-t" x="150" y="308" text-anchor="middle" dominant-baseline="central">Operations EGSE</text>
+      <text class="emcf-s" x="150" y="325" text-anchor="middle" dominant-baseline="central">Commands and monitors</text>
+
+      <rect class="emcf-bx" x="340" y="105" width="130" height="110" rx="8"/>
+      <text class="emcf-t" x="405" y="150" text-anchor="middle" dominant-baseline="central">LISN</text>
+      <text class="emcf-s" x="405" y="168" text-anchor="middle" dominant-baseline="central">Fixed impedance</text>
+
+      <rect x="510" y="105" width="130" height="110" rx="8" fill="var(--gold,#b8892b)" fill-opacity="0.20" stroke="var(--gold,#b8892b)" stroke-width="1"/>
+      <text class="emcf-t" x="575" y="150" text-anchor="middle" dominant-baseline="central">DUT</text>
+      <text class="emcf-s" x="575" y="168" text-anchor="middle" dominant-baseline="central">Unit under test</text>
+
+      <line class="emcf-ln" x1="240" y1="125" x2="338" y2="125" marker-end="url(#emcfArrow)"/>
+      <line class="emcf-ln" x1="470" y1="125" x2="508" y2="125" marker-end="url(#emcfArrow)"/>
+      <line class="emcf-ln" x1="340" y1="205" x2="242" y2="205" stroke-dasharray="5 4" marker-end="url(#emcfArrow)"/>
+      <path class="emcf-ln" d="M575 217 L575 315 L242 315" stroke-dasharray="2 4" marker-start="url(#emcfArrow)" marker-end="url(#emcfArrow)"/>
+
+      <circle cx="280" cy="125" r="4" fill="var(--paper,#ffffff)" stroke="var(--ink,#1a1f2b)" stroke-width="0.75"/>
+      <circle cx="280" cy="205" r="4" fill="var(--paper,#ffffff)" stroke="var(--ink,#1a1f2b)" stroke-width="0.75"/>
+      <circle cx="280" cy="315" r="4" fill="var(--paper,#ffffff)" stroke="var(--ink,#1a1f2b)" stroke-width="0.75"/>
+
+      <line class="emcf-ln" x1="40" y1="396" x2="74" y2="396" marker-end="url(#emcfArrow)"/>
+      <text class="emcf-s" x="82" y="396" dominant-baseline="central">Power</text>
+      <line class="emcf-ln" x1="160" y1="396" x2="194" y2="396" stroke-dasharray="5 4" marker-end="url(#emcfArrow)"/>
+      <text class="emcf-s" x="202" y="396" dominant-baseline="central">Measurement coax</text>
+      <line class="emcf-ln" x1="350" y1="396" x2="384" y2="396" stroke-dasharray="2 4" marker-end="url(#emcfArrow)"/>
+      <text class="emcf-s" x="392" y="396" dominant-baseline="central">Control and telemetry</text>
+    </svg>
+    <figcaption style="font-size:0.85rem;color:var(--steel,#3d5a6c);text-align:center;margin-top:0.5rem;">Figure: Generic unit-level conducted emissions test setup, with the operations equipment in a separate room outside the shielded enclosure.</figcaption>
+  </figure>
+
+  <h3>Setup Details the Figure Leaves Out</h3>
+  <p>The schematic shows the arrangement but not the details that make a measurement repeatable. The values below are typical of MIL-STD-461 conducted emissions setups. Your tailored requirement and the test lab's approved procedure govern.</p>
+
+  <table class="gloss-table">
+    <thead><tr><th>Setup Item</th><th>Typical Requirement</th><th>Why It Matters</th></tr></thead>
+    <tbody>
+      <tr><td>Frequency range</td><td>CE101: 30 Hz to 10 kHz. CE102: 10 kHz to 10 MHz.</td><td>Sets the receiver, probes, and sweep time, and which lab can do the work.</td></tr>
+      <tr><td>Ground plane</td><td>Metallic, about 2.25 m² or larger with the short side at least 0.76 m, bonded to the shielded room at roughly one-meter intervals with 2.5 mΩ or less.</td><td>It is the reference for every measurement. A poor bond makes the room part of the result.</td></tr>
+      <tr><td>LISN bonding</td><td>Bonded to the ground plane or facility ground, 2.5 mΩ or less.</td><td>A loose LISN ground changes the measured impedance and the reading.</td></tr>
+      <tr><td>Power leads</td><td>Unshielded, with 2 m exposed along the ground plane and the last 0.5 m routed to the LISN, so 2.5 m or less between the unit and the LISN.</td><td>Lead length sets the impedance the unit sees. Longer leads change the result.</td></tr>
+      <tr><td>Cable placement</td><td>Supported 5 cm above the ground plane on non-conductive material such as wood or foam, 10 cm from the front edge, first 2 m run parallel to that edge.</td><td>Cable position changes coupling. This is why rerun setups need photographs and records.</td></tr>
+      <tr><td>Interconnecting cables</td><td>Arranged in a zigzag, with overlap and crossing minimized.</td><td>Keeps the cable layout the same from one test to the next.</td></tr>
+      <tr><td>LISN measurement port</td><td>Terminated with 50 Ω when not connected to the receiver.</td><td>An unterminated port corrupts the measurement on the other LISN.</td></tr>
+      <tr><td>Measurement point</td><td>CE102: voltage at the LISN measurement port. CE101: current measured by a probe placed 5 cm from the LISN power connection.</td><td>Receiver, probe, and calibration all depend on which one is used.</td></tr>
+      <tr><td>Unit bonding</td><td>Unit bonded to the ground plane as it will be installed, and bonds checked before cables are connected.</td><td>A unit that is not bonded the way it flies is not the unit that will be flown.</td></tr>
+      <tr><td>Ambient level</td><td>Room measured with the unit off and the EGSE running, and shown to be well below the limit.</td><td>If the ambient is too high, a pass means nothing and a failure may belong to the room.</td></tr>
+      <tr><td>Measurement system check</td><td>Receiver, cables, and LISN path verified before the test, with results recorded.</td><td>Proves the equipment would have seen a problem if there had been one.</td></tr>
+      <tr><td>Operating modes</td><td>Unit run in the modes that produce the highest emissions, driven through the EGSE.</td><td>The I&amp;T lead should know which modes are worst-case and whether the EGSE can drive them.</td></tr>
+    </tbody>
+  </table>
+  <p class="source-note">Values reflect MIL-STD-461F and G as reported in secondary sources, and 461H may change details. Confirm against the revision on contract, and the program's tailoring, before this table is published.</p>
+
   <p>The LISN is test equipment, and it does not fly. In orbit the unit sees the real spacecraft power bus, with its own impedance, a battery or array behind it, and every other load on the same lines. This is why a unit that passes at the unit level can still disturb or be disturbed by the spacecraft, and why the bus itself is watched at the spacecraft level.</p>
 
   <p>The most common conducted emissions findings come from switching power supplies. Every DC-DC converter, battery charge controller, and motor drive generates noise at its switching frequency and at the harmonics of it. If that noise isn't adequately filtered, it travels along the bus into everything else connected to it. The remedy is filtering at the converter, designed in by the unit's engineers. A LISN does not fix anything. It only makes the problem measurable. The filtering has to be verified by measurement, not assumed from the design, and the bus is also exposed to transients when large loads, heaters, relays, and battery or array switching change state.</p>
